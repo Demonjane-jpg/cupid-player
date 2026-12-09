@@ -1,0 +1,71 @@
+appId: com.cupidplayer.widget
+productName: Cupid Player
+copyright: Copyright © 2026 Cupid Player
+asar: true
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "**/*"
+  - from: resources/icons
+    to: icons
+    filter:
+      - "**/*"
+win:
+  icon: resources/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Cupid Player
+  artifactName: Cupid-Player-Setup-${version}-${arch}.${ext}
+portable:
+  artifactName: Cupid-Player-Portable-${version}-${arch}.${ext}
+linux:
+  icon: resources/icons
+  category: AudioVideo
+  maintainer: Cupid Player <support@cupidplayer.local>
+  synopsis: Cozy pixel-art animated Spotify desktop widget
+  description: Standalone animated turntable Spotify desktop widget for Windows and Linux (X11 & Wayland)
+  desktop:
+    entry:
+      StartupWMClass: cupid-player
+      Keywords: spotify;music;widget;player;vinyl;turntable;
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+    - target: tar.gz
+      arch:
+        - x64
+appImage:
+  artifactName: Cupid-Player-${version}-${arch}.${ext}
+deb:
+  artifactName: cupid-player_${version}_${arch}.${ext}
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libsecret-1-0

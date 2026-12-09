@@ -1,0 +1,532 @@
+@import '@fontsource/pixelify-sans/400.css';
+@import '@fontsource/pixelify-sans/500.css';
+@import '@fontsource/pixelify-sans/600.css';
+@import '@fontsource/pixelify-sans/700.css';
+@import '@fontsource/silkscreen/400.css';
+@import '@fontsource/silkscreen/700.css';
+@import '@fontsource/vt323/400.css';
+@import '@fontsource/press-start-2p/400.css';
+@import '@fontsource/dotgothic16/400.css';
+@import '@fontsource/jersey-10/400.css';
+@import '@fontsource/quicksand/400.css';
+@import '@fontsource/quicksand/600.css';
+@import '@fontsource/quicksand/700.css';
+@import '@fontsource/nunito/400.css';
+@import '@fontsource/nunito/600.css';
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/fredoka/400.css';
+@import '@fontsource/fredoka/600.css';
+@import '@fontsource/fredoka/700.css';
+@import '@fontsource/patrick-hand/400.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/700.css';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+
+:root {
+  --cupid-font-family: 'Pixelify Sans', 'Silkscreen', monospace;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  font-family: var(--cupid-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Tactile 3D Pillow & Window Button Micro-Interactions */
+.cupid-pillow-btn {
+  transition: transform 80ms cubic-bezier(0.22, 1, 0.36, 1), filter 110ms ease;
+}
+
+.cupid-pillow-btn:hover {
+  filter: brightness(1.04);
+}
+
+.cupid-pillow-btn:active {
+  transform: translateY(2px);
+}
+
+.cupid-win-btn {
+  transition: filter 100ms ease, transform 80ms ease;
+}
+
+.cupid-win-btn:hover {
+  filter: brightness(1.06);
+}
+
+.cupid-win-btn:active {
+  transform: translateY(1.2px);
+}
+
+.cupid-interactive-icon {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+
+.cupid-interactive-icon:hover {
+  opacity: 0.82;
+}
+
+.cupid-ui-btn {
+  transition: transform 80ms ease, filter 110ms ease;
+}
+
+.cupid-ui-btn:hover {
+  filter: brightness(1.04);
+}
+
+.cupid-ui-btn:active {
+  transform: translateY(1.5px);
+}
+
+.cupid-ctx-item:hover {
+  background: rgba(243, 164, 181, 0.34) !important;
+}
+
+.cupid-lib-track-row {
+  transition: background 110ms ease, transform 90ms ease;
+}
+
+.cupid-lib-track-row:hover {
+  background: rgba(243, 164, 181, 0.24) !important;
+}
+
+/* Silky-smooth 60 FPS GPU View Entrance for Bookcase Open / Close (zero window jitter!) */
+@keyframes cupidViewEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cupid-view-enter {
+  animation: cupidViewEnter 190ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Gentle Ambient Pixel Sparkles around the Library Frame */
+@keyframes cupidTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.cupid-twinkle-sparkle {
+  animation: cupidTwinkle 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Cute 3-Bar Pixel Equalizer for the Active Playing Track */
+@keyframes cupidEqBounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.cupid-eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.cupid-eq-bars > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: cupidEqBounce 0.72s ease-in-out infinite;
+}
+
+.cupid-eq-bars > span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.cupid-eq-bars > span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+/* Smooth Gentle Marquee for Long Track Titles */
+@keyframes cupidSvgMarquee {
+  0%,
+  28% {
+    transform: translateX(0);
+  }
+  78%,
+  100% {
+    transform: translateX(-64px);
+  }
+}
+
+.cupid-marquee-svg {
+  animation: cupidSvgMarquee 9.5s ease-in-out infinite alternate;
+}
+
+/* Smooth 60 FPS Animated Goldfish Aquarium (Fish Swim Path, Swaying Plants & Rising Bubbles) */
+@keyframes cupidFishSwim {
+  0% {
+    transform: translate(7px, -1.5px) rotate(-2deg) scaleX(1);
+  }
+  22% {
+    transform: translate(-2px, 2.2px) rotate(3deg) scaleX(1);
+  }
+  42% {
+    transform: translate(-11.5px, -1px) rotate(-2deg) scaleX(1);
+  }
+  48% {
+    transform: translate(-11.5px, -1.5px) rotate(0deg) scaleX(-1);
+  }
+  72% {
+    transform: translate(-1px, -4px) rotate(-3deg) scaleX(-1);
+  }
+  92% {
+    transform: translate(7.5px, -0.5px) rotate(2deg) scaleX(-1);
+  }
+  98%,
+  100% {
+    transform: translate(7px, -1.5px) rotate(-2deg) scaleX(1);
+  }
+}
+
+@keyframes cupidFishBob {
+  0%,
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1.2px) scaleY(1.03);
+  }
+}
+
+@keyframes cupidAquaPlantLeft {
+  0%,
+  100% {
+    transform: skewX(-4deg) rotate(-1.6deg);
+  }
+  50% {
+    transform: skewX(4.8deg) rotate(2deg);
+  }
+}
+
+@keyframes cupidAquaPlantRight {
+  0%,
+  100% {
+    transform: skewX(4.5deg) rotate(1.8deg);
+  }
+  50% {
+    transform: skewX(-4.2deg) rotate(-1.8deg);
+  }
+}
+
+@keyframes cupidAquaBubbleRise {
+  0% {
+    transform: translate(0px, 0px) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate(1.8px, -13px) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-1.2px, -26px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.cupid-fish-swim {
+  animation: cupidFishSwim 9.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cupid-fish-bob {
+  animation: cupidFishBob 1.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cupid-aqua-plant-left {
+  animation: cupidAquaPlantLeft 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cupid-aqua-plant-right {
+  animation: cupidAquaPlantRight 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cupid-aqua-bubble-1 {
+  animation: cupidAquaBubbleRise 3.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-aqua-bubble-2 {
+  animation: cupidAquaBubbleRise 4.8s ease-in-out 1.7s infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth 60 FPS Figurine Ambient Animations (Snow Globe Snowfall & Skeleton Lantern Glow) */
+@keyframes cupidSnowDriftA {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate(3.5px, 16px);
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-2.5px, 32px);
+    opacity: 0;
+  }
+}
+
+@keyframes cupidSnowDriftB {
+  0% {
+    transform: translate(0px, 0px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  55% {
+    transform: translate(-3.8px, 15px);
+    opacity: 0.8;
+  }
+  92% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(2.8px, 31px);
+    opacity: 0;
+  }
+}
+
+@keyframes cupidLanternPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.08);
+  }
+}
+
+.cupid-snow-a {
+  animation: cupidSnowDriftA 4.6s linear infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-snow-b {
+  animation: cupidSnowDriftB 5.4s linear 1.8s infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-snow-c {
+  animation: cupidSnowDriftA 6.1s linear 3.1s infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-lantern-glow {
+  animation: cupidLanternPulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth 60 FPS Room Accents Ambient Animations (Steam, Lava Blobs & Fountain Water Drops) */
+@keyframes cupidSteamDrift {
+  0% {
+    transform: translate(0px, 3px) scaleY(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.68;
+  }
+  70% {
+    transform: translate(2.4px, -9px) scaleY(1.06);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-1.8px, -17px) scaleY(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes cupidLavaRise {
+  0%,
+  100% {
+    transform: translate(0px, 6px) scale(0.92, 1.06);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(1.8px, -11px) scale(1.06, 0.94);
+    opacity: 0.92;
+  }
+}
+
+@keyframes cupidLavaSink {
+  0%,
+  100% {
+    transform: translate(0px, -8px) scale(1.04, 0.96);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-2px, 8px) scale(0.94, 1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes cupidWaterDropFall {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+
+.cupid-steam-a {
+  animation: cupidSteamDrift 3.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-steam-b {
+  animation: cupidSteamDrift 4.2s ease-in-out 1.6s infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-lava-a {
+  animation: cupidLavaRise 5.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-lava-b {
+  animation: cupidLavaSink 6.2s ease-in-out 0.9s infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-water-drop-a {
+  animation: cupidWaterDropFall 1.6s linear infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-water-drop-b {
+  animation: cupidWaterDropFall 1.9s linear 0.75s infinite;
+  will-change: transform, opacity;
+}
+
+/* Interactive Bookcase Subtle Living Animations (GPU-only transform/opacity) */
+@keyframes cupidOrbPulse {
+  0%,
+  100% {
+    opacity: 0.84;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cupidBookcaseSparkle {
+  0%,
+  100% {
+    transform: scale(0.84);
+    opacity: 0.56;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes cupidVineSway {
+  0%,
+  100% {
+    transform: rotate(-1.1deg);
+  }
+  50% {
+    transform: rotate(1.1deg);
+  }
+}
+
+.cupid-orb-pulse {
+  animation: cupidOrbPulse 3.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.cupid-bc-sparkle-a {
+  animation: cupidBookcaseSparkle 2.9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-bc-sparkle-b {
+  animation: cupidBookcaseSparkle 3.5s ease-in-out 1.3s infinite;
+  will-change: transform, opacity;
+}
+
+.cupid-vine-sway {
+  animation: cupidVineSway 5.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Custom Pixel-Art Scrollbars in Settings Studio */
+.cupid-scroll-pane::-webkit-scrollbar {
+  width: 10px;
+}
+
+.cupid-scroll-pane::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+}
+
+.cupid-scroll-pane::-webkit-scrollbar-thumb {
+  background: rgba(107, 59, 72, 0.38);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.cupid-scroll-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 59, 72, 0.58);
+  background-clip: padding-box;
+}
